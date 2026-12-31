@@ -2,18 +2,24 @@
   "name": "understanding-typescript",
   "version": "1.0.0",
   "description": "Understanding TypeScript Course Setup",
-  "main": "app.js",
+  "main": "dist/app.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "lite-server"
+    "build": "tsc -p tsconfig.json",
+    "prestart": "npm run build",
+    "start": "node server.mjs",
+    "test": "npm run build && node --test tests/*.test.mjs"
   },
   "keywords": [
     "typescript",
     "course"
   ],
-  "author": "Maximilian Schwarzmüller",
+  "author": "Maximilian Schwarzm\u00fcller",
   "license": "ISC",
   "devDependencies": {
-    "lite-server": "^2.6.1"
+    "typescript": "5.9.3"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=22"
   }
 }
